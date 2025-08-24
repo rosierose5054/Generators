@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advice Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center py-10">
+
+  <div class="bg-white rounded-xl shadow-md p-10 w-11/12 md:w-2/3 text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Advice Generator</h1>
+    <button id="adviceBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">Give me advice</button>
+    <p id="adviceText" class="mt-6 text-lg text-gray-700"></p>
+  </div>
+
+  <script>
+    const adviceBtn = document.getElementById("adviceBtn");
+    const adviceText = document.getElementById("adviceText");
+
+    adviceBtn.addEventListener("click", () => {
+      fetch("https://api.adviceslip.com/advice")
+        .then(response => response.json())
+        .then(data => {
+          adviceText.textContent = data.slip.advice;
+        })
+        .catch(error => {
+          adviceText.textContent = "Error fetching advice!";
+          console.error(error);
+        });
+    });
+  </script>
+
+</body>
+</html>

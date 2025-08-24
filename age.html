@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Predictor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center py-10">
+
+  <div class="bg-white rounded-xl shadow-md p-10 w-11/12 md:w-2/3 text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Age Predictor</h1>
+    <form id="ageForm" class="flex flex-col items-center gap-4">
+      <input type="text" id="nameInput" placeholder="Enter your name" required class="border-2 border-gray-300 rounded-lg p-2 w-64 focus:outline-none focus:border-blue-500">
+      <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">Predict Age</button>
+    </form>
+    <p id="ageResult" class="mt-6 text-lg text-gray-700"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById("ageForm");
+    const nameInput = document.getElementById("nameInput");
+    const ageResult = document.getElementById("ageResult");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+
+      fetch(`https://api.agify.io?name=${name}`)
+        .then(response => response.json())
+        .then(data => {
+          ageResult.textContent = `Name: ${data.name}, Predicted Age: ${data.age}`;
+        })
+        .catch(error => {
+          ageResult.textContent = "Error fetching age!";
+          console.error(error);
+        });
+    });
+  </script>
+
+</body>
+</html>
